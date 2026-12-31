@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn your photos into a LoRA and animate your character · LoRA Dataset Studio</title>
+<meta name="description" content="Sort your photos, train a LoRA and animate your character. Watch the full LoRA Dataset Studio tour or jump to Image Bank, nine plugin demos, Creative Library or Character Swap.">
+<meta property="og:image" content="https://perfectgf.github.io/studio-tour/poster.jpg">
+<meta property="og:title" content="Turn your photos into a LoRA and animate your character">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101114">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#bcbdc8;--accent:#ffc478;--ink:#f6f6f8;--line:#31333a;--mint:#8aefc5}
+body{margin:0 auto;background:#101114;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1516px;padding:0 clamp(16px,4.2vw,72px) 32px}
+button,a{color:inherit;font:inherit;cursor:pointer}
+a{text-decoration:none}
+button{border:0;background:none;text-align:left;padding:0}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+header,.meta,footer,nav,header a,.row,.chapter{display:flex;align-items:center}
+header,.meta,footer,.row{justify-content:space-between}
+header{height:72px;border-bottom:1px solid var(--line);font-size:15px}
+header a{gap:9px}
+header a:first-child{font-weight:760;letter-spacing:-.4px;font-size:19px}
+header a:last-child,footer a{color:var(--mint)}
+.logo{width:26px;height:26px;display:inline-flex}
+h1{font-size:clamp(28px,3.1vw,49px);line-height:1.08;letter-spacing:-.045em;margin:28px 0 9px}
+p{margin:0;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(289px,25vw,370px);gap:22px 30px;margin:24px 0 28px}
+.viewer{position:relative;overflow:hidden;background:#050505;aspect-ratio:16/9;border-radius:12px}
+video{display:block;width:100%;height:100%}
+#play{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
+#play[hidden]{display:none}
+#play span{display:grid;place-items:center;background:var(--accent);border-radius:100%;width:clamp(46px,6vw,80px);aspect-ratio:1;box-shadow:0 4px 20px #0005}
+#play span:after{content:"";margin-left:7%;border:clamp(9px,1vw,15px) solid transparent;border-left:clamp(15px,1.8vw,25px) solid #101114;border-right:0}
+#play:hover span{background:white}
+#play:focus-visible{outline-offset:-4px}
+.meta{margin-top:11px;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.meta a{color:var(--accent);font-weight:600}
+aside{min-height:0;position:relative}
+.panel{display:flex;flex-direction:column;position:absolute;inset:0 0 31px;background:#191a20;border-radius:12px;overflow:hidden}
+.row{padding:16px;border-bottom:1px solid var(--line)}
+h2{font-size:17px;margin:0;letter-spacing:-.3px}
+#count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+#chapters{overflow-y:auto;scrollbar-color:#555761 transparent;padding:6px;scrollbar-width:thin}
+.chapter{width:100%;padding:11px 9px;gap:15px;border-radius:6px;line-height:1.35;font-size:14px}
+.chapter time{color:var(--muted);font:13px ui-monospace,Consolas,monospace}
+.chapter[aria-current],.chapter[aria-current] time{color:var(--mint);background:#20302d}
+.chapter:hover{background:#292c35}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:start;grid-column:1/-1}
+nav a{font-size:15px;font-weight:650;line-height:1.25}
+.thumb{position:relative;margin:0 0 9px;overflow:hidden;border-radius:8px;outline:1px solid var(--line);aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;display:block}
+nav a[aria-current]{color:var(--accent)}
+nav a[aria-current] .thumb,nav a:hover .thumb{outline:2px solid currentColor;outline-offset:2px}
+.thumb span{position:absolute;right:5px;bottom:5px;border-radius:4px;padding:2px 6px;font-size:12px;background:#101114e6;color:white;font-variant-numeric:tabular-nums}
+footer{padding-top:18px;border-top:1px solid var(--line);font-size:13px;gap:20px;color:var(--muted);align-items:flex-start}
+footer a{white-space:nowrap}
+@media(max-width:890px){
+ main{display:flex;flex-direction:column;gap:20px}
+ .panel{position:static;max-height:335px}
+ aside{order:3}nav{gap:11px}nav a{font-size:13px}
+}
+@media(max-width:620px){
+ header{height:57px;font-size:13px}header a:first-child{font-size:16px}
+ h1{margin-top:20px;font-size:29px}p{font-size:15px}main{margin-top:18px}
+ .meta{gap:5px;font-size:12px}
+ nav{grid-template-columns:1fr 1fr;gap:15px 13px}
+ nav a:first-child{grid-column:1/-1;display:flex;align-items:center;gap:11px;font-size:15px}
+ nav a:first-child .thumb{width:92px;margin:0}
+ .thumb{margin-bottom:7px}
+ footer{display:block}footer a{display:block;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header><a href="#tour"><svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#7957e9"/><g stroke="white" fill="none" stroke-width="1.6"><path d="M7 6.5h5v5H7zM16 16.5h5v5h-5zM8 16v5h4M16 7h4v5M9 10l10 9"/></g></svg>LoRA Dataset Studio</a><a href="https://github.com/perfectgf/lora-dataset-studio">GitHub ↗</a></header>
+<h1 id="heading">Turn your photos into a LoRA and animate your character.</h1>
+<p id="summary">Sort your photos, train a character LoRA and use it to create images and video.</p>
+<main>
+<section aria-label="Video">
+<div class="viewer">
+<video id="player" width="1280" height="720" preload="none" controls playsinline poster="poster.jpg" src="studio-tour.mp4" aria-label="Full studio tour"></video>
+<button id="play" hidden aria-label="Play video"><span></span></button>
+</div>
+<div class="meta"><span id="info">720p · Silent · English</span><a id="download" href="studio-tour.mp4" download>Download MP4 ↓</a></div>
+<noscript><p>More videos · <a href="image-bank.mp4">Image Bank</a> · <a href="plugins.mp4">Plugins</a> · <a href="creative-library.mp4">Creative Library</a> · <a href="character-swap.mp4">Character Swap</a></p></noscript>
+</section>
+<aside aria-label="Jump to a chapter"><div class="panel"><div class="row"><h2>Chapters</h2><span id="count"></span></div><div id="chapters"></div></div></aside>
+<nav aria-label="Watch another video" id="list"></nav>
+</main>
+<footer><span>The sample dataset uses AI-generated portraits. The tour includes optional plugins and saved results from several projects.</span><a href="https://perfectgf.github.io/lora-dataset-studio/">Read the docs ↗</a></footer>
+<script>
+const clips = {
+  "tour": {
+    "label": "Full tour",
+    "url": "studio-tour.mp4",
+    "poster": "poster.jpg",
+    "title": "Turn your photos into a LoRA and animate your character.",
+    "line": "Sort your photos, train a character LoRA and use it to create images and video.",
+    "size": "62.9 MB",
+    "duration": "7:02",
+    "chapters": [
+      [
+        0,
+        "0:00",
+        "Build a dataset"
+      ],
+      [
+        22.0,
+        "0:22",
+        "Sort photos in Image Bank"
+      ],
+      [
+        64.0,
+        "1:04",
+        "Curate the dataset"
+      ],
+      [
+        78.0,
+        "1:18",
+        "Ollama, LM Studio & JoyCaption"
+      ],
+      [
+        105.0,
+        "1:45",
+        "Generate full-length views"
+      ],
+      [
+        127.0,
+        "2:07",
+        "AI Toolkit or Fizgig"
+      ],
+      [
+        142.5,
+        "2:22",
+        "Browse 107 training presets"
+      ],
+      [
+        198.5,
+        "3:18",
+        "Compare two training runs"
+      ],
+      [
+        204.5,
+        "3:24",
+        "Reuse a prompt and a LoRA"
+      ],
+      [
+        231.5,
+        "3:51",
+        "Explore Creative Library"
+      ],
+      [
+        281.0,
+        "4:41",
+        "Change angles and edit photos"
+      ],
+      [
+        308.5,
+        "5:08",
+        "Upscale eyes and fabric"
+      ],
+      [
+        322.0,
+        "5:22",
+        "Explore a 360° panorama"
+      ],
+      [
+        328.5,
+        "5:28",
+        "Change the camera in a video"
+      ],
+      [
+        352.0,
+        "5:52",
+        "Replace a character"
+      ],
+      [
+        373.5,
+        "6:13",
+        "Edit and direct a short film"
+      ],
+      [
+        386.5,
+        "6:26",
+        "Browse the 46 plugins shown"
+      ]
+    ]
+  },
+  "bank": {
+    "label": "Image Bank",
+    "url": "image-bank.mp4",
+    "poster": "image-bank.jpg",
+    "title": "Choose which photos go into your dataset.",
+    "line": "Compare similar photos, preview crops and copy the keepers while preserving your source folder.",
+    "size": "3.7 MB",
+    "duration": "0:42",
+    "chapters": [
+      [
+        0,
+        "0:00",
+        "Open a read-only folder"
+      ],
+      [
+        4,
+        "0:04",
+        "Scan image quality"
+      ],
+      [
+        8,
+        "0:08",
+        "Find similar pairs"
+      ],
+      [
+        11.5,
+        "0:11",
+        "Compare the two pairs"
+      ],
+      [
+        17.0,
+        "0:17",
+        "Search for a profile"
+      ],
+      [
+        21.5,
+        "0:21",
+        "Preview two crops"
+      ],
+      [
+        25.5,
+        "0:25",
+        "Set up a batch"
+      ],
+      [
+        29.5,
+        "0:29",
+        "Group photos by person"
+      ],
+      [
+        33.5,
+        "0:33",
+        "Choose a dataset"
+      ],
+      [
+        38.0,
+        "0:38",
+        "Check the imported files"
+      ]
+    ]
+  },
+  "plugins": {
+    "label": "9 plugin demos",
+    "url": "plugins.mp4",
+    "poster": "plugins.jpg",
+    "title": "Edit your photos and videos with nine plugins.",
+    "line": "Compare your original with the result, from fine hair on a cutout to an entirely new camera angle.",
+    "size": "11.0 MB",
+    "duration": "0:42",
+    "chapters": [
+      [
+        0,
+        "0:00",
+        "Remove Background"
+      ],
+      [
+        4.5,
+        "0:04",
+        "Face Swap"
+      ],
+      [
+        8.5,
+        "0:08",
+        "Image Adjust"
+      ],
+      [
+        13.0,
+        "0:13",
+        "Klein Improve"
+      ],
+      [
+        17.5,
+        "0:17",
+        "PiD 4K Upscale"
+      ],
+      [
+        21.5,
+        "0:21",
+        "Steppe Upscale"
+      ],
+      [
+        26.0,
+        "0:26",
+        "H3 Alt Angle"
+      ],
+      [
+        32.0,
+        "0:32",
+        "First-person POV"
+      ],
+      [
+        37.0,
+        "0:37",
+        "Video Upscale"
+      ]
+    ]
+  },
+  "library": {
+    "label": "Creative Library",
+    "url": "creative-library.mp4",
+    "poster": "creative-library.jpg",
+    "title": "Give each character a different outfit.",
+    "line": "Select clothing and poses, add them to your prompt and see how the two outfits look in motion.",
+    "size": "12.5 MB",
+    "duration": "0:49",
+    "chapters": [
+      [
+        0,
+        "0:00",
+        "Scan the illustrated catalog"
+      ],
+      [
+        19,
+        "0:19",
+        "Browse clothing and poses"
+      ],
+      [
+        24.5,
+        "0:24",
+        "Try six combinations"
+      ],
+      [
+        29.0,
+        "0:29",
+        "Add selections to the prompt"
+      ],
+      [
+        35.5,
+        "0:35",
+        "Check the details"
+      ],
+      [
+        39.5,
+        "0:39",
+        "Assign each outfit"
+      ],
+      [
+        43.5,
+        "0:43",
+        "Animate the portrait"
+      ]
+    ]
+  },
+  "swap": {
+    "label": "Character Swap",
+    "url": "character-swap.mp4",
+    "poster": "character-swap.jpg",
+    "title": "Replace a character in your video with one portrait.",
+    "line": "Add your video and a reference portrait, then compare the movement in the source clip and the generated shot.",
+    "size": "4.8 MB",
+    "duration": "0:21",
+    "chapters": [
+      [
+        0,
+        "0:00",
+        "Select Character Swap"
+      ],
+      [
+        4,
+        "0:04",
+        "Add the portrait"
+      ],
+      [
+        8,
+        "0:08",
+        "Compare the riverside shot"
+      ],
+      [
+        18,
+        "0:18",
+        "Compare the bus stop shot"
+      ]
+    ]
+  }
+};
+const el = id => document.getElementById(id);
+const player = el('player');
+let active, last = -1;
+const links = Object.entries(clips).map(([id,clip])=>{
+ const a = document.createElement('a');
+ a.href = '#'+id;
+ a.innerHTML = '<div class="thumb"><img alt="" width="320" height="180" src="'+clip.poster+'"><span>'+clip.duration+'</span></div>'+clip.label;
+ el('list').append(a);
+ return a;
+});
+function start(){
+ el('play').hidden=true;
+ player.controls=true;
+ player.play().catch(()=>{player.controls=true});
+}
+function mark(){
+ const i=active.chapters.reduce((n,chapter,j)=>player.currentTime>=chapter[0]?j:n,0);
+ if(last===i)return;
+ last=i;
+ const list=el('chapters');
+ for (const [j,b] of Array.from(list.children).entries()){
+   if(i===j)b.setAttribute('aria-current','true');
+   else b.removeAttribute('aria-current');
+ }
+ el('count').textContent=(i+1)+' / '+active.chapters.length;
+ const target=list.children[i];
+ if(target.offsetTop-list.offsetTop<list.scrollTop || target.offsetTop-list.offsetTop+target.offsetHeight>list.scrollTop+list.clientHeight){
+  list.scrollTop=target.offsetTop-list.offsetTop-5;
+ }
+}
+function selectClip(){
+ const key=location.hash.slice(1);
+ const id=Object.hasOwn(clips,key)?key:'tour';
+ active=clips[id];last=-1;
+ player.pause();
+ player.controls=false;
+ player.setAttribute('aria-label',active.label);
+ player.poster=active.poster;
+ player.src=active.url;
+ player.load();
+ el('play').hidden=false;
+ el('play').setAttribute('aria-label','Play '+active.label);
+ el('heading').textContent=active.title;
+ document.title=active.title+' · LoRA Dataset Studio';
+ el('summary').textContent=active.line;
+ el('download').href=active.url;
+ el('download').textContent='MP4 · '+active.size+' ↓';
+ el('info').textContent=active.duration+' · 720p · Silent · English';
+ for(const a of links){
+  if(a.hash==='#'+id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ const list=el('chapters');
+ list.replaceChildren();
+ for(const [seconds,stamp,label] of active.chapters){
+  const button=document.createElement('button');
+  button.className='chapter';
+  const time=document.createElement('time');
+  time.textContent=stamp;
+  button.append(time,label);
+  button.onclick=()=>{
+   player.currentTime=seconds;
+   start();
+   if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'start'});
+  };
+  list.append(button);
+ }
+ list.scrollTop=0;mark();
+}
+el('play').onclick=start;
+player.addEventListener('play',()=>{el('play').hidden=true;player.controls=true});
+player.addEventListener('timeupdate',mark);
+window.addEventListener('hashchange',()=>{selectClip();window.scrollTo(0,0)});
+selectClip();
+</script>
+</body>
+</html>
