@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create images and edit your videos with 46 LDS plugins</title>
+<meta property="og:image" content="https://perfectgf.github.io/studio-tour/v8/poster.jpg">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7f6f1;--sub:#c0c2cd;--acc:#83f6c8;--gold:#ffc060;--bg:#101115;--panel:#1a1b22;--line:#343641}
+body{margin:0 auto;padding:0 4vw 28px;background:var(--bg);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1640px}
+header,.meta,.controls,h2,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:720;letter-spacing:-.3px}
+header small{font-size:13px;font-weight:550;letter-spacing:.3px;color:var(--acc)}
+header b{margin-right:9px;color:#c5afff}
+h1{font-size:clamp(28px,3vw,48px);line-height:1.04;letter-spacing:-.04em;margin:28px 0 11px}
+p{margin:0;color:var(--sub)}
+button,a,input{font:inherit;color:inherit;text-decoration:none}
+button{border:0;padding:0;cursor:pointer;background:transparent;text-align:left}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+main{display:grid;grid-template-columns: minmax(0,1fr) clamp(322px,30vw,425px);gap:24px;margin-top:24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:10px}
+.meta{margin-top:9px;color:var(--sub);font-size:14px;flex-wrap:wrap}
+.meta a{color:var(--gold)}
+h2{font-size:clamp(20px,2vw,32px);line-height:1.25;margin:17px 0 11px;letter-spacing:-.035em}
+#steps{display:grid;gap:8px}
+.step,.entry{display:flex;gap:12px;align-items:baseline;width:100%;border-radius:8px}
+.step{font-size:16px;background:var(--panel);padding:10px 13px}
+time{font:14px ui-monospace,Consolas,monospace;color:var(--acc);flex-shrink:0}
+.step.active{background:#20332e}
+.controls{margin:12px 0 0;font-size:14px}
+.controls button{color:var(--gold);padding:8px 0}
+.controls button:disabled{opacity:.3;cursor:default}
+aside{background:var(--panel);display:flex;flex-direction:column;min-height:0;border-radius:12px;height:clamp(508px,78vh,810px)}
+.filters{padding:16px 14px 12px;border-bottom:1px solid var(--line)}
+input{padding:10px 12px;border-radius:6px;border:1px solid #474954;background:#101115;width:100%;font-size:16px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+nav button{text-align:center;background:#282934;font-weight:550;padding:7px 0;border-radius:5px;font-size:13px}
+nav button[aria-pressed=true]{color:var(--bg);background:var(--acc)}
+.results{margin-top:12px;color:var(--sub);font-size:13px}
+#list{overflow-y:auto;scrollbar-color:#555767 transparent;padding:8px;scrollbar-width:thin}
+.entry{font-size:14px;padding:10px 7px;line-height:1.3}
+.entry strong{display:block;font-weight:620}
+.entry small{display:block;margin-top:3px;color:var(--sub);font-size:13px}
+.entry.active,.entry:hover{background:#243734}
+.entry.active strong{color:var(--acc)}
+.entry time{font-size:13px}
+h3{margin:12px 7px 4px;color:var(--gold);font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+footer{padding-top:18px;margin-top:24px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+footer a{color:var(--acc);white-space:nowrap}
+@media(max-width:940px){main{grid-template-columns:1fr}aside{height:auto;max-height:70vh}.entry{font-size:15px}header{font-size:16px}.controls{margin-top:5px}h1{margin-top:19px}main{margin-top:16px;gap:12px}p{font-size:15px}.step{font-size:15px}footer{display:block}footer a{display:block;margin-top:10px}}
+@media(max-width:540px){body{padding:0 13px 22px}header{padding:14px 0;font-size:15px}header small{font-size:11px}h1{font-size:27px}.filters{padding:11px 9px}nav button{font-size:12px;padding:11px 2px}.meta{font-size:12px;gap:6px}.step{padding:9px 10px;gap:10px}h2{margin:12px 0 9px}time{font-size:13px}}
+</style>
+</head>
+<body>
+<header><span><b>✳</b>LoRA Dataset Studio</span><small>46 PLUGINS · 13:45</small></header>
+<h1>Turn your photos into a LoRA and edit your videos.</h1>
+<p>Find a plugin, see its controls and jump to a step using the chapter index.</p>
+<main>
+<section>
+<video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="tour.mp4" aria-label="LoRA Dataset Studio full tour"></video>
+<div class="meta"><span>720p · Silent · English</span><a id="download" href="tour.mp4" download>Full tour · 720p ↓</a></div>
+<h2 id="current">Build a dataset from your photos</h2>
+<div id="steps"></div>
+<div class="controls"><button id="prev">← Previous chapter</button><button id="next">Next chapter →</button></div>
+</section>
+<aside aria-label="Chapter index">
+<div class="filters">
+<input id="search" type="search" placeholder="Search plugins and controls" aria-label="Search plugins and controls">
+<nav id="filters" aria-label="Browse by task"></nav>
+<div class="results" id="counter" role="status"></div>
+</div>
+<div id="list"></div>
+</aside>
+</main>
+<footer><span>The portraits in the dataset are AI-generated. Menu captures and results come from several projects. Cloud Session uses the plugin guide. Video Crop uses a separate framing preview.</span><a href="https://github.com/perfectgf/lora-dataset-studio">LoRA Dataset Studio on GitHub ↗</a></footer>
+<script>
+const groups=[{"name":"Build a dataset from your files","label":"Dataset","link":"dataset","entries":[{"name":"Build a dataset from your photos","t":0,"subtitle":"","link":"guideIntro","steps":[]},{"name":"Set a reference and add images","t":9.5,"subtitle":"","link":"guideRef","steps":[]},{"name":"Sort your photos in Image Bank","t":22.0,"subtitle":"","link":"bank7Start","steps":[]},{"name":"Compare similar pairs","t":33.5,"subtitle":"","link":"bank7Compare","steps":[]},{"name":"Find a profile and try two crops","t":39.0,"subtitle":"","link":"bank7Search","steps":[]},{"name":"Choose checks and group by person","t":47.5,"subtitle":"","link":"bank7Queue","steps":[]},{"name":"Copy your selection into a dataset","t":55.5,"subtitle":"","link":"bank7Transfer","steps":[]},{"name":"Compare and curate your images","t":64.0,"subtitle":"","link":"guideSimilar","steps":[]},{"name":"Choose Ollama or LM Studio","t":78.0,"subtitle":"","link":"v5Local","steps":[]},{"name":"Caption your photos with JoyCaption","t":82.5,"subtitle":"","link":"v5Auto","steps":[]},{"name":"Review your captions","t":91.0,"subtitle":"","link":"guideRead","steps":[]},{"name":"Check framing and caption quality","t":100.0,"subtitle":"","link":"guideVerify","steps":[]},{"name":"Generate a Body series","t":105.0,"subtitle":"","link":"newBody","steps":[]},{"name":"Compare profile guidance and outfits","t":114.5,"subtitle":"","link":"newResult","steps":[]},{"name":"Find a plugin and open its settings","t":127.0,"subtitle":"","link":"nav8","steps":[]},{"name":"Web scraping","t":133.0,"subtitle":"Choose web photos for your dataset.","link":"tool1","steps":[[133.0,"Open Web images, turn on SafeSearch and search for photos of monkeys."],[137.5,"Select three different poses. Check the image licenses before importing."]]},{"name":"Art Sources","t":142.0,"subtitle":"Import artwork with its tags.","link":"tool2","steps":[[142.0,"Search for scenery on Danbooru and preview the results before importing."],[146.5,"Save tags as captions. Here all three images got a caption on import."]]},{"name":"Telegram Archive","t":151.0,"subtitle":"Collect photos from selected chats.","link":"tool3","steps":[[151.0,"Choose the chats to archive and select Photos to leave out videos and audio."],[156.0,"Sort the archived photos by date and open the collection in Bank."]]},{"name":"Video Frames","t":160.5,"subtitle":"Turn video clips into training photos.","link":"tool4","steps":[[160.5,"Choose a new dataset and pick Any person to keep shots with a visible face."],[165.5,"Choose frames per clip and set separate sharpness limits for faces and frames."]]},{"name":"Dataset Forge","t":170.5,"subtitle":"Set up new views of your subject.","link":"tool5","steps":[[170.5,"This Qwen-Image 2.1 setup uses 25 sampling steps and CFG 3."],[175.0,"Check the reference resolution, then list unwanted traits in Negative prompt."]]},{"name":"Dataset Pilot","t":180.0,"subtitle":"Build a balanced batch of portraits.","link":"tool6","steps":[[180.0,"Select Klein and Krea 2 Edit, then pick the 24-shot face preset."],[184.5,"Set a target for each person and compare similar images to reduce repetition."]]}],"t":0},{"name":"Train and compare your LoRAs","label":"Training","link":"training","entries":[{"name":"Choose AI Toolkit or Fizgig","t":189.5,"subtitle":"","link":"guideTrainer","steps":[]},{"name":"Apply a Krea 2 preset","t":195.0,"subtitle":"","link":"newPreset","steps":[]},{"name":"Browse 107 training presets","t":205.0,"subtitle":"","link":"newOverview","steps":[]},{"name":"Krea 2 presets","t":210.5,"subtitle":"","link":"sheet0","steps":[]},{"name":"Z-Image presets","t":217.0,"subtitle":"","link":"sheet1","steps":[]},{"name":"FLUX.2 Klein presets","t":223.0,"subtitle":"","link":"sheet2","steps":[]},{"name":"FLUX.1 presets","t":229.0,"subtitle":"","link":"sheet3","steps":[]},{"name":"SDXL presets","t":233.0,"subtitle":"","link":"sheet4","steps":[]},{"name":"Anima presets","t":237.0,"subtitle":"","link":"sheet5","steps":[]},{"name":"MOSS-Image presets","t":241.0,"subtitle":"","link":"sheet6","steps":[]},{"name":"Qwen-Image 2.1 presets","t":245.0,"subtitle":"","link":"sheet7","steps":[]},{"name":"MiniMax H3-Image presets","t":249.0,"subtitle":"","link":"sheet8","steps":[]},{"name":"Ideogram 4.6 presets","t":254.0,"subtitle":"","link":"sheet9","steps":[]},{"name":"Cloud training","t":261.0,"subtitle":"Compare GPUs for your training run.","link":"tool7","steps":[[261.0,"Set the resolution and rank in Fizgig, then select Review Vast.ai GPUs."],[265.5,"Compare memory, hourly cost and transfer fees. These are example rates."]]},{"name":"Cloud Session","t":270.0,"subtitle":"Set an idle stop for your rented GPU.","link":"tool8","steps":[[270.0,"On a rented vast.ai machine, go to Settings, then Local tools and Cloud session."],[275.0,"The default is 30 idle minutes. Select Keep running during the final countdown."]]},{"name":"Resource monitor","t":280.0,"subtitle":"Check memory use while you work.","link":"tool9","steps":[[280.0,"Check VRAM use against GPU capacity, then check system RAM."],[284.5,"Open the mobile menu to see CPU load, GPU load and temperature."]]},{"name":"Agent Connection","t":289.0,"subtitle":"Connect your AI assistant to LDS.","link":"tool10","steps":[[289.0,"Choose your client to see its connection instructions."],[293.0,"Review paid actions, deletion and publishing permissions separately."]]},{"name":"Compare two training runs","t":297.5,"subtitle":"","link":"newExamples","steps":[]},{"name":"LoRA Manager","t":303.5,"subtitle":"Combine LoRAs into a checkpoint.","link":"tool11","steps":[[303.5,"Choose “A checkpoint” to merge LoRAs directly into a standalone model."],[308.0,"Pick LoRAs from your datasets or import an external LoRA for the merge."]]},{"name":"Full Model Files","t":312.5,"subtitle":"Prepare Krea 2 files for ComfyUI.","link":"tool12","steps":[[312.5,"Select INT8 to make a smaller ComfyUI file after the full model downloads."],[317.5,"For a Turbo copy, select Also make a Turbo version and adjust its strength."]]},{"name":"Model tools","t":322.5,"subtitle":"Prepare smaller or merged models.","link":"tool13","steps":[[322.5,"Check the CPU engine before converting your model to a smaller FP8 copy."],[327.0,"To merge a LoRA into a base model, set its weight and choose Check this merge."]]},{"name":"Canvas","t":332.0,"subtitle":"Trace your training runs visually.","link":"tool14","steps":[[332.0,"Follow the line from run 2 to run 3 to see where training resumed."],[336.5,"Compare the four previews from step 2,000 in the run panel."]]}],"t":189.5},{"name":"Generate images from prompts and references","label":"Create","link":"create","entries":[{"name":"Match a prompt to its portrait","t":346.0,"subtitle":"","link":"v5Shore","steps":[]},{"name":"API image engines","t":356.0,"subtitle":"Choose an image engine for your dataset.","link":"tool15","steps":[[356.0,"Enable the image services you want to use in your project."],[360.0,"Choose the views for the batch, including profiles and upper-body shots."]]},{"name":"Prompt Writer","t":369.5,"subtitle":"Turn a few words into a scene.","link":"tool16","steps":[[369.5,"Choose a local language model provider in Local tools. Here it is LM Studio."],[374.5,"Type a few words and press Write, or leave the box empty for a new idea."]]},{"name":"Expand a short prompt","t":379.0,"subtitle":"","link":"v5Enhance","steps":[]},{"name":"Creative Library","t":385.0,"subtitle":"Combine two outfits in one prompt.","link":"tool17","steps":[[385.0,"Browse your saved outfits and add the patterned dress to your prompt."],[389.5,"Add the striped top, then copy both descriptions or save them as a text file."]]},{"name":"Creative Library · Browse 5,294 cards","t":394.5,"subtitle":"","link":"zoom6","steps":[]},{"name":"Compose and animate a two-person portrait","t":434.0,"subtitle":"","link":"v5Zones","steps":[]},{"name":"Multi-subject","t":444.0,"subtitle":"Place two people in the same picture.","link":"tool18","steps":[[444.0,"Choose Side by side. Drag each colored zone to place a person in the frame."],[449.0,"Give each zone its own prompt. Here one wears jeans and the other a red dress."]]},{"name":"Angle Variations","t":460.0,"subtitle":"Add a three-quarter view to your dataset.","link":"tool19","steps":[[460.0,"Check the Qwen-Image 2.1 Turbo model in Angle Variations settings."],[464.5,"Choose Generate variation, then compare the new three-quarter view with the source."]]},{"name":"360° Panorama","t":469.5,"subtitle":"Turn a description into a panorama.","link":"tool20","steps":[[469.5,"Describe what lies ahead, behind and on each side of the camera."],[474.0,"Drag to look around your scene. Pinch or scroll to zoom in."]]},{"name":"Camera angles","t":485.0,"subtitle":"Photograph your subject from new angles.","link":"tool21","steps":[[485.0,"Select viewpoints on the ring, then set the camera height and distance."],[489.5,"Enable Refine each view and choose Krea 2 to sharpen the new shots."]]}],"t":346.0},{"name":"Edit and restore your photos","label":"Photo","link":"photo","entries":[{"name":"Remove Background","t":499.0,"subtitle":"Cut out a subject and keep fine edges.","link":"tool22","steps":[[499.0,"Select Main subject for the portrait, or click the part you want to keep."],[504.0,"Choose Transparent and inspect the hair against the checkerboard."]]},{"name":"Remove Background Studio","t":513.0,"subtitle":"Isolate a video reference subject.","link":"tool23","steps":[[513.0,"Select Remove background next to the reference picture in your video project."],[518.0,"Keep the main subject or describe it, then choose a gray, white or black backdrop."]]},{"name":"Qwen Watermark Cleaner","t":523.0,"subtitle":"Clean a mark on your own image.","link":"tool24","steps":[[523.0,"Open Remove watermark on a reference picture you own."],[527.0,"Choose Qwen 2.1 for marks over the subject, or try the faster Turbo mode."]]},{"name":"Face Swap","t":532.0,"subtitle":"Try a different face in a portrait.","link":"tool25","steps":[[532.0,"Choose a photo and a face reference. The dotted outline marks the target."],[537.0,"Select Face only and compare the candidates with the same pose and clothing."]]},{"name":"Image Adjust","t":546.0,"subtitle":"Fine-tune a portrait’s color and contrast.","link":"tool26","steps":[[546.0,"Shape contrast with the RGB curve while checking the portrait at 100%."],[550.5,"Use the three color wheels to adjust shadows, midtones and highlights."]]},{"name":"Studio Light","t":559.5,"subtitle":"Change the light on a portrait.","link":"tool27","steps":[[559.5,"Select a lighting preset and position the lights around your subject."],[564.0,"Try Golden Hour Window, then adjust the key light’s height and power."]]},{"name":"SeedVR2","t":573.5,"subtitle":"Restore detail in a photo.","link":"tool28","steps":[[573.5,"Set SeedVR2 as the default engine for the Improve button."],[577.5,"In the image viewer, choose Upscale via SeedVR2 to process this photo."]]},{"name":"Klein Improve","t":582.0,"subtitle":"Guide a portrait restoration.","link":"tool29","steps":[[582.0,"Pick a LoRA preset and adjust the strength of the detail and realism models."],[587.0,"Compare the original and the Improved copy. Look for changes in skin texture."]]},{"name":"PiD 4K Upscale","t":596.5,"subtitle":"Enlarge a Krea 2 portrait.","link":"tool30","steps":[[596.5,"Choose PiD 4K in the image viewer to decode the result at a larger size."],[601.0,"Compare the same eye in both files. Check the lashes and the iris."]]},{"name":"Steppe Upscale","t":609.5,"subtitle":"Double or quadruple the image size.","link":"tool31","steps":[[609.5,"On a video reference, pick Upscale 2× or 4× to replace the picture in place."],[614.5,"In a separate 2× example, compare the pink fabric across the two Steppe decoders."]]}],"t":499.0},{"name":"Reframe and edit your videos","label":"Video","link":"video","entries":[{"name":"Video lane","t":624.0,"subtitle":"Animate your photo with a motion prompt.","link":"tool32","steps":[[624.0,"Choose First frame, then upload a photo or pick one from the Bank."],[628.5,"Describe the movement. Use one shot for a continuous take or add timed cuts."]]},{"name":"H3 Video Decoders","t":633.5,"subtitle":"Choose how to decode your H3 video.","link":"tool33","steps":[[633.5,"Choose the smaller Sol-H3 INT8 download or the 3.60 GB FP16 version."],[638.0,"Use Video decoding to switch decoders or return to the standard FP16 VAE."]]},{"name":"H3 Alt Angle","t":643.0,"subtitle":"Film the same action from new angles.","link":"tool34","steps":[[643.0,"Select camera angles in order. The numbers show which view renders first."],[648.0,"Set the short edge. New angle only saves each view as a separate video."]]},{"name":"First-person POV","t":658.5,"subtitle":"See the scene through your subject’s eyes.","link":"tool35","steps":[[658.5,"Set the start and length. Keep the subject inside the fixed crop as they move."],[663.5,"Switch to Side by side to check the camera movement and save the comparison."]]},{"name":"Video Crop","t":673.5,"subtitle":"Reframe a clip without losing its sound.","link":"tool36","steps":[[673.5,"Drag the corners to change the frame. Check the dimensions under the player."],[677.5,"Check the framing in motion, then select Crop to save a separate clip."]]},{"name":"MoBack","t":681.5,"subtitle":"Add an object to a moving shot.","link":"tool37","steps":[[681.5,"Select Add object. Describe the hair clip and where to place it."],[686.0,"Compare both clips as she turns, then download the new MP4."]]},{"name":"Character Swap · Apply a reference portrait","t":697.5,"subtitle":"","link":"swap6Setup","steps":[]},{"name":"Video Studio","t":719.0,"subtitle":"Trim your clip and add a title.","link":"tool38","steps":[[719.0,"Mark the start and end at the playhead with Q and W."],[723.0,"Set the playback speed, keep or mute the sound and position your title."]]},{"name":"Video edits · Remove sparks from a shot","t":727.5,"subtitle":"","link":"weld","steps":[]},{"name":"Video Upscale","t":730.5,"subtitle":"Double the resolution of your clip.","link":"tool39","steps":[[730.5,"Adjust Detail and preview one second before upscaling the entire clip."],[735.0,"Drag the divider across the rooftops to compare the original and the 2× render."]]},{"name":"Regenerate 2K","t":745.5,"subtitle":"Redraw a finished clip at 1080p or 2K.","link":"tool40","steps":[[745.5,"Choose Regenerate 2K on a finished H3 clip in your history."],[750.0,"Choose 1080p or 2K and check the memory warning. The original stays in place."]]},{"name":"Video Workflow","t":755.0,"subtitle":"Recover the workflow behind your clip.","link":"tool41","steps":[[755.0,"Choose the original MP4 to read its metadata locally and recover the workflow."],[760.0,"If the metadata is missing, use Find renders to locate the original LDS job."]]},{"name":"Film Director","t":765.0,"subtitle":"Plan your film one shot at a time.","link":"tool42","steps":[[765.0,"Read the storyboard across each row. The last panel shows the combined clip."],[770.0,"Open a scene and switch between the full clip and its individual shots."]]}],"t":624.0},{"name":"Share a dataset, a model or a clip","label":"Share","link":"share","entries":[{"name":"Publish to Hugging Face","t":784.5,"subtitle":"Share a dataset on your terms.","link":"tool43","steps":[[784.5,"Choose who can see your dataset and select a license."],[788.5,"Leave the reference photo out and confirm permission to share the images."]]},{"name":"Publish to Civitai","t":793.5,"subtitle":"Link a render to its model.","link":"tool44","steps":[[793.5,"Check the linked model, version and training step before posting your image."],[798.5,"Add a title. Uncheck immediate publishing to save a draft instead."]]},{"name":"Civitai Studio","t":803.0,"subtitle":"Prepare a model page with examples.","link":"tool45","steps":[[803.0,"Start a local draft from a LoRA file, a training run or a checkpoint."],[807.5,"Add images from your gallery or disk. Put your best example first."]]},{"name":"RedGIFs","t":812.0,"subtitle":"Choose how to share a video.","link":"tool46","steps":[[812.0,"Review the suggested tags. Remove any that do not describe the clip."],[816.5,"Set visibility and audio. Anyone with the private link can watch."]]},{"name":"LoRA Dataset Studio","t":821.0,"subtitle":"","link":"end","steps":[]}],"t":784.5}];
+const all=groups.flatMap((g,i)=>g.entries.map(e=>({...e,g:i})));
+const byId=id=>document.getElementById(id);
+const search=byId('search'), list=byId('list'), v=byId('film');
+let selected=-1,filter='All',visible=[];
+const two=n=>String(Math.floor(n)).padStart(2,'0');
+const fmt=t=>two(t/60)+':'+two(t%60);
+function timed(t,cls){const b=document.createElement('button');const tm=document.createElement('time');tm.textContent=fmt(t);b.className=cls;b.append(tm);b.onclick=()=>jump(t);return b}
+function jump(t,play=true){
+ v.currentTime=t;
+ refresh(t,true);
+ const id=all[selected].link;
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ if(play){v.play().catch(()=>{});if(v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start'})}
+}
+function refresh(t,force){
+ let i=0;
+ while(i+1<all.length && all[i+1].t<=t+.001)i++;
+ const e=all[i];
+ if(i!==selected || force){
+  selected=i;
+  byId('current').textContent=e.name;
+  byId('prev').disabled=i===0;byId('next').disabled=i===all.length-1;
+  const panel=byId('steps');panel.replaceChildren();
+  if(e.steps.length){
+   for(const [s,caption] of e.steps){
+    const btn=timed(s,'step');btn.append(caption);panel.append(btn)
+   }
+  }else{
+   const p=document.createElement('p');p.textContent=groups[e.g].name;panel.append(p)
+  }
+  for(const [j,node] of visible){
+   node.classList.toggle('active',j===i);
+   if(i===j){
+    const y=node.getBoundingClientRect().top-list.getBoundingClientRect().top;
+    if(y<0||y+node.offsetHeight>list.clientHeight)list.scrollTop+=y-18;
+   }
+  }
+ }
+ const active=e.steps.length&&t>=e.steps[1][0]?1:0;
+ Array.from(byId('steps').children).forEach((el,k)=>el.classList.toggle('active',k===active));
+}
+function draw(){
+ const q=search.value.toLowerCase().trim().split(/\s+/);
+ const normalize=str=>str.toLowerCase().replace(/[-/]/g,' ');
+ list.replaceChildren();visible=[];
+ let last=-1;
+ for(const [j,e] of all.entries()){
+  const g=groups[e.g];
+  if(filter==='Plugins'&&!e.steps.length)continue;
+  if(!['All','Plugins',g.label].includes(filter))continue;
+  const keywords=normalize([e.name,e.subtitle,...e.steps.map(s=>s[1])].join(' '));
+  if(!q.every(w=>keywords.includes(normalize(w))))continue;
+  if(e.g!==last){const h=document.createElement('h3');h.textContent=g.name;list.append(h);last=e.g}
+  const btn=timed(e.t,'entry'), span=document.createElement('span'), name=document.createElement('strong');
+  name.textContent=e.name;span.append(name);
+  if(e.subtitle){const sub=document.createElement('small');sub.textContent=e.subtitle;span.append(sub)}
+  btn.append(span);list.append(btn);visible.push([j,btn])
+ }
+ byId('counter').textContent=visible.length ? visible.length+' of '+all.length+' chapters' : 'No matches. Choose All or clear the search.';
+ for(const b of byId('filters').children)b.setAttribute('aria-pressed',String(filter===b.textContent));
+ list.scrollTop=0;refresh(v.currentTime,true)
+}
+for(const label of ['All','Plugins',...groups.map(g=>g.label)]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{filter=label;search.value='';draw()};byId('filters').append(b)
+}
+search.oninput=()=>{if(search.value)filter='All';draw()};
+byId('prev').onclick=()=>jump(all[selected-1].t);
+byId('next').onclick=()=>jump(all[selected+1].t);
+v.addEventListener('timeupdate',()=>refresh(v.currentTime,false));
+function hash(){
+ const h=location.hash.slice(1);
+ const e=all.find(e=>e.link===h)||groups.find(g=>g.link===h);
+ if(e)jump(e.t,false)
+}
+draw();hash();window.addEventListener('hashchange',hash)
+</script>
+</body>
+</html>
